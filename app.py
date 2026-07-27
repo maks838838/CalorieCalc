@@ -135,4 +135,5 @@ def main():
     food_names=food_names, 
     current_week=current_week,
     today=today) 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)
