@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.python_history
+limit_calories.json
+food_list.json

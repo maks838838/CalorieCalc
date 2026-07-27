@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calories tracker</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <header>
+            <h1>🍎 Calorie Tracker</h1>
+            <p>Track your daily and weekly calories</p>
+        </header>
+        <form method="POST">
+        <input name="food" placeholder="food name" type="text" list="food_suggestions">
+        <datalist id="food_suggestions">
+            {% for name in food_names %}
+                <option value="{{ name }}">
+            {% endfor %}
+        </datalist>
+        <input name="calories" placeholder="Calories" type="number">
+        <input name="time" value="{{today}}" type="date" name="day" id="day">
+        <button name="action" value="add">
+            Add
+        </button>
+        <!--        
+        <button name="action" value="delete_all">
+            Delete Day
+        </button>
+        -->
+        <input  name="id" type="number" title="Choose an ID you want to delete">
+        <button name="action" value="delete_id">
+            Delete ID
+        </button>
+        <input name="limit_calories" placeholder="Limit" type="number">
+        <button name="action" value="add limit">Add limit</button>
+        <input type="week" onchange="this.form.submit()" value="current_week" name="week" id="week">   
+    </form>
+    <div> 
+        <div class="tables">
+            <div>
+            <p class="header">statictics for a current week</p>
+            <table border="1">
+            <tr class="upper_row">
+                <th>ID</th>
+                <th>Food</th>
+                <th>Calories</th>
+                <th>Date</th>
+            </tr>
+            {% for food in food_list %}
+            <tr>
+                <td>{{ food.id }}</td>
+                <td>{{ food.description }}</td>
+                <td>{{ food.calories }}</td>
+                <td>{{ food.date }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                
+                <td  colspan="2">Total:</td>
+                <td>{{summ}}</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="2">Limit:</td>
+                <td>{{limit_calories}}</td>
+                <td></td>
+            </tr>
+            </table>
+            </div>
+            
+            <div>
+            <p class="header2">Food stats</p>
+            <table border="1">
+            <tr class="upper_row">
+                <th>Name</th>
+                <th>Count</th>
+                <th>Calories</th>
+            </tr>
+            {% for name, count in food_stats.items() %}
+            <tr>
+                <td>{{ name }}</td>
+                <td>{{ count.count }}</td>
+                <td>{{ count.calories }}</td>
+            </tr>
+            {% endfor %}
+            </table>
+            </div>
+        </div>
+    </div>
+    <p name="error"></p>
+    </body>
+</html>
